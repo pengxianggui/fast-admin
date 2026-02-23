@@ -13,7 +13,8 @@ import svgLoader from "vite-svg-loader"
 
 // Configuring Vite: https://cn.vite.dev/config
 export default defineConfig(({ mode }) => {
-  const { VITE_PUBLIC_PATH } = loadEnv(mode, process.cwd(), "") as ImportMetaEnv
+  const env = loadEnv(mode, process.cwd(), "")
+  const { VITE_PUBLIC_PATH } = env as ImportMetaEnv
   return {
     // 开发或打包构建时用到的公共基础路径
     base: VITE_PUBLIC_PATH,
@@ -37,12 +38,14 @@ export default defineConfig(({ mode }) => {
       open: true,
       // 反向代理
       proxy: {
-        "/api/v1": {
-          target: "https://apifoxmock.com/m1/2930465-2145633-default",
+        [env.VITE_BASE_URL]: {
+          target: env.VITE_APP_API_URL,
           // 是否为 WebSocket
           ws: false,
           // 是否允许跨域
-          changeOrigin: true
+          changeOrigin: true,
+          // rewrite: (path: string) => path.replace(new RegExp(`^${env.VITE_BASE_URL}`), "")
+          rewrite: (path: string) => path.replace(new RegExp(`^${env.VITE_BASE_URL}`), "")
         }
       },
       // 是否允许跨域
@@ -80,7 +83,7 @@ export default defineConfig(({ mode }) => {
     },
     // 混淆器
     esbuild:
-      mode === "development"
+      mode !== "production"
         ? undefined
         : {
             // 打包构建时移除 console.log

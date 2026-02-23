@@ -5,13 +5,18 @@ import { resetRouter } from "@/router"
 import { routerConfig } from "@/router/config"
 import { useSettingsStore } from "./settings"
 import { useTagsViewStore } from "./tags-view"
+import {UserInfo} from "@/pages/login/apis/type.ts";
 
 export const useUserStore = defineStore("user", () => {
   const token = ref<string>(getToken() || "")
 
-  const roles = ref<string[]>([])
+  const id = ref<number>()
 
   const username = ref<string>("")
+
+  const roles = ref<string[]>([])
+
+  const auths = ref<string[]>([])
 
   const tagsViewStore = useTagsViewStore()
 
@@ -23,12 +28,18 @@ export const useUserStore = defineStore("user", () => {
     token.value = value
   }
 
+  // 设置用户信息
+  const setInfo = (value: UserInfo) => {
+    id.value = value.id
+    username.value = value.username
+    roles.value = value.roles?.length > 0 ? value.roles : routerConfig.defaultRoles
+    auths.value = value.auths
+  }
+
   // 获取用户详情
   const getInfo = async () => {
     const { data } = await getCurrentUserApi()
-    username.value = data.username
-    // 验证返回的 roles 是否为一个非空数组，否则塞入一个没有任何作用的默认角色，防止路由守卫逻辑进入无限循环
-    roles.value = data.roles?.length > 0 ? data.roles : routerConfig.defaultRoles
+    setInfo(data)
   }
 
   // 模拟角色变化
@@ -64,7 +75,7 @@ export const useUserStore = defineStore("user", () => {
     }
   }
 
-  return { token, roles, username, setToken, getInfo, changeRoles, logout, resetToken }
+  return { token, roles, username, setToken, setInfo, getInfo, changeRoles, logout, resetToken }
 })
 
 /**

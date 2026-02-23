@@ -4,10 +4,12 @@ import axios from "axios"
 import { get, merge } from "lodash-es"
 import { useUserStore } from "@/pinia/stores/user"
 
+const router = useRouter()
 /** 退出登录并强制刷新页面（会重定向到登录页） */
 function logout() {
   useUserStore().logout()
-  location.reload()
+  // location.reload()
+  router.push("/login")
 }
 
 /** 创建请求实例 */
@@ -41,6 +43,7 @@ function createInstance() {
           // 本系统采用 code === 0 来表示没有业务错误
           return apiData
         case 401:
+          ElMessage.error(apiData.message || "Error")
           // Token 过期时
           return logout()
         default:
@@ -66,28 +69,28 @@ function createInstance() {
           error.message = message || "拒绝访问"
           break
         case 404:
-          error.message = "请求地址出错"
+          error.message = message || "请求地址出错"
           break
         case 408:
-          error.message = "请求超时"
+          error.message = message || "请求超时"
           break
         case 500:
-          error.message = "服务器内部错误"
+          error.message = message || "服务器内部错误"
           break
         case 501:
-          error.message = "服务未实现"
+          error.message = message || "服务未实现"
           break
         case 502:
-          error.message = "网关错误"
+          error.message = message || "网关错误"
           break
         case 503:
-          error.message = "服务不可用"
+          error.message = message || "服务不可用"
           break
         case 504:
-          error.message = "网关超时"
+          error.message = message || "网关超时"
           break
         case 505:
-          error.message = "HTTP 版本不受支持"
+          error.message = message || "HTTP 版本不受支持"
           break
       }
       ElMessage.error(error.message)
@@ -114,7 +117,7 @@ function createRequest(instance: AxiosInstance) {
       // 请求体
       data: {},
       // 请求超时
-      timeout: 5000,
+      timeout: 20000,
       // 跨域请求时是否携带 Cookies
       withCredentials: false
     }

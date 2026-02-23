@@ -2,12 +2,14 @@
 import type { FormRules } from "element-plus"
 import type { LoginRequestData } from "./apis/type"
 import ThemeSwitch from "@@/components/ThemeSwitch/index.vue"
-import { Key, Loading, Lock, Picture, User } from "@element-plus/icons-vue"
+import { /* Key, Loading, */ Lock, /* Picture, */User } from "@element-plus/icons-vue"
 import { useSettingsStore } from "@/pinia/stores/settings"
 import { useUserStore } from "@/pinia/stores/user"
-import { getCaptchaApi, loginApi } from "./apis"
+import { /* getCaptchaApi, */loginApi } from "./apis"
 import Owl from "./components/Owl.vue"
 import { useFocus } from "./composables/useFocus"
+import { routerConfig } from "@/router/config.ts"
+import {usePermissionStore} from "@/pinia/stores/permission.ts";
 
 const route = useRoute()
 
@@ -26,13 +28,13 @@ const loginFormRef = useTemplateRef("loginFormRef")
 const loading = ref(false)
 
 /** 验证码图片 URL */
-const codeUrl = ref("")
+// const codeUrl = ref("")
 
 /** 登录表单数据 */
 const loginFormData: LoginRequestData = reactive({
-  username: "admin",
-  password: "12345678",
-  code: ""
+  username: "",
+  password: ""
+  // code: ""
 })
 
 /** 登录表单校验规则 */
@@ -41,12 +43,12 @@ const loginFormRules: FormRules = {
     { required: true, message: "请输入用户名", trigger: "blur" }
   ],
   password: [
-    { required: true, message: "请输入密码", trigger: "blur" },
-    { min: 8, max: 16, message: "长度在 8 到 16 个字符", trigger: "blur" }
-  ],
-  code: [
-    { required: true, message: "请输入验证码", trigger: "blur" }
+    { required: true, message: "请输入密码", trigger: "blur" }
+    // { min: 8, max: 16, message: "长度在 8 到 16 个字符", trigger: "blur" }
   ]
+  // code: [
+  //   { required: true, message: "请输入验证码", trigger: "blur" }
+  // ]
 }
 
 /** 登录 */
@@ -58,11 +60,18 @@ function handleLogin() {
     }
     loading.value = true
     loginApi(loginFormData).then(({ data }) => {
+      // 塞token
       userStore.setToken(data.token)
+      // 塞用户信息
+      userStore.setInfo(data.userInfo)
+      const permissionStore = usePermissionStore()
+      // 生成可访问的 Routes
+      routerConfig.dynamic ? permissionStore.setRoutes(data.userInfo.roles) : permissionStore.setAllRoutes()
+      // 将 "有访问权限的动态路由" 添加到 Router 中
+      permissionStore.addRoutes.forEach(route => router.addRoute(route))
       router.push(route.query.redirect ? decodeURIComponent(route.query.redirect as string) : "/")
     }).catch(() => {
-      createCode()
-      loginFormData.password = ""
+      // createCode()
     }).finally(() => {
       loading.value = false
     })
@@ -70,19 +79,19 @@ function handleLogin() {
 }
 
 /** 创建验证码 */
-function createCode() {
-  // 清空已输入的验证码
-  loginFormData.code = ""
-  // 清空验证图片
-  codeUrl.value = ""
-  // 获取验证码图片
-  getCaptchaApi().then((res) => {
-    codeUrl.value = res.data
-  })
-}
+// function createCode() {
+//   // 清空已输入的验证码
+//   loginFormData.code = ""
+//   // 清空验证图片
+//   codeUrl.value = ""
+//   // 获取验证码图片
+//   getCaptchaApi().then((res) => {
+//     codeUrl.value = res.data
+//   })
+// }
 
 // 初始化验证码
-createCode()
+// createCode()
 </script>
 
 <template>
@@ -118,6 +127,7 @@ createCode()
               @focus="handleFocus"
             />
           </el-form-item>
+          <!--
           <el-form-item prop="code">
             <el-input
               v-model.trim="loginFormData.code"
@@ -146,6 +156,7 @@ createCode()
               </template>
             </el-input>
           </el-form-item>
+          -->
           <el-button :loading="loading" type="primary" size="large" @click.prevent="handleLogin">
             登 录
           </el-button>
