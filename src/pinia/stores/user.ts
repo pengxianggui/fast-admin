@@ -1,3 +1,4 @@
+import type { UserInfo } from "@/pages/login/apis/type.ts"
 import { getCurrentUserApi } from "@@/apis/users"
 import { setToken as _setToken, getToken, removeToken } from "@@/utils/local-storage"
 import { pinia } from "@/pinia"
@@ -5,7 +6,6 @@ import { resetRouter } from "@/router"
 import { routerConfig } from "@/router/config"
 import { useSettingsStore } from "./settings"
 import { useTagsViewStore } from "./tags-view"
-import {UserInfo} from "@/pages/login/apis/type.ts";
 
 export const useUserStore = defineStore("user", () => {
   const token = ref<string>(getToken() || "")

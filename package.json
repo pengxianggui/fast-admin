@@ -20,6 +20,7 @@
     "axios": "1.13.2",
     "dayjs": "1.11.19",
     "element-plus": "2.13.1",
+    "fast-crud-ui3": "^1.5.21-beta.1",
     "lodash-es": "4.17.22",
     "mitt": "3.0.1",
     "normalize.css": "8.0.1",
@@ -29,8 +30,7 @@
     "pinia": "3.0.4",
     "screenfull": "6.0.2",
     "vue": "3.5.27",
-    "vue-router": "4.6.4",
-    "vxe-table": "4.6.25"
+    "vue-router": "4.6.4"
   },
   "devDependencies": {
     "@antfu/eslint-config": "7.0.1",
@@ -45,7 +45,7 @@
     "happy-dom": "20.3.3",
     "husky": "9.1.7",
     "lint-staged": "16.2.7",
-    "sass-embedded": "1.78.0",
+    "sass-embedded": "1.79.6",
     "typescript": "5.9.3",
     "unocss": "66.6.0",
     "unplugin-auto-import": "21.0.0",

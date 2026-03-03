@@ -100,7 +100,16 @@ export default defineConfig(({ mode }) => {
     // CSS 相关配置
     css: {
       // 线程中运行 CSS 预处理器
-      preprocessorMaxWorkers: true
+      preprocessorMaxWorkers: true,
+      preprocessorOptions: {
+        scss: {
+          api: "modern-compiler",
+          // 配置 Dart Sass 的现代写法
+          // additionalData: `@use "sass:math";`,
+          // 静默警告: Deprecation Warning: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+          silenceDeprecations: ["import", "legacy-js-api", "color-functions"]
+        }
+      }
     },
     // 插件配置
     plugins: [

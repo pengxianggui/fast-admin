@@ -36,18 +36,18 @@ export interface LayoutsConfig {
 /** 默认配置 */
 const DEFAULT_CONFIG: LayoutsConfig = {
   layoutMode: LayoutModeEnum.Left,
-  showSettings: true,
+  showSettings: false,
   showTagsView: true,
   fixedHeader: true,
-  showFooter: true,
+  showFooter: false,
   showLogo: true,
-  showNotify: true,
+  showNotify: false, // 视业务系统需求考虑实现
   showThemeSwitch: true,
   showScreenfull: true,
   showSearchMenu: true,
   cacheTagsView: false,
-  showWatermark: true,
-  showGreyMode: false,
+  showWatermark: false,
+  showGreyMode: false, // 918可打开
   showColorWeakness: false
 }
 

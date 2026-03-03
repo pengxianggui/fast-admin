@@ -30,6 +30,10 @@ function toggleSidebar() {
   appStore.toggleSidebar(false)
 }
 
+function toPersonCenter() {
+  router.push("/person-center")
+}
+
 /** 登出 */
 function logout() {
   userStore.logout()
@@ -59,12 +63,17 @@ function logout() {
         </div>
         <template #dropdown>
           <el-dropdown-menu>
+            <!--
             <a target="_blank" href="https://github.com/un-pany/v3-admin-vite">
               <el-dropdown-item>GitHub</el-dropdown-item>
             </a>
             <a target="_blank" href="https://gitee.com/un-pany/v3-admin-vite">
               <el-dropdown-item>Gitee</el-dropdown-item>
             </a>
+            -->
+            <el-dropdown-item @click="toPersonCenter">
+              个人中心
+            </el-dropdown-item>
             <el-dropdown-item divided @click="logout">
               退出登录
             </el-dropdown-item>

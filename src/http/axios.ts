@@ -4,22 +4,23 @@ import axios from "axios"
 import { get, merge } from "lodash-es"
 import { useUserStore } from "@/pinia/stores/user"
 
-const router = useRouter()
 /** 退出登录并强制刷新页面（会重定向到登录页） */
 function logout() {
   useUserStore().logout()
-  // location.reload()
-  router.push("/login")
+  location.reload()
 }
 
 /** 创建请求实例 */
-function createInstance() {
+function createInstance(getConfig: () => AxiosRequestConfig) {
   // 创建一个 axios 实例命名为 instance
   const instance = axios.create()
   // 请求拦截器
   instance.interceptors.request.use(
     // 发送之前
-    config => config,
+    (config) => {
+      const baseConfig = getConfig()
+      return merge({}, config, baseConfig)
+    },
     // 发送失败
     error => Promise.reject(error)
   )
@@ -39,9 +40,11 @@ function createInstance() {
         return Promise.reject(new Error("非本系统的接口"))
       }
       switch (code) {
-        case 0:
-          // 本系统采用 code === 0 来表示没有业务错误
-          return apiData
+        case 0: // 本系统采用 code === 0 来表示没有业务错误
+        {
+          const isFastCrudReq = response.config?.headers?.["Fc-Request-Id"]
+          return isFastCrudReq ? apiData.data : apiData
+        }
         case 401:
           ElMessage.error(apiData.message || "Error")
           // Token 过期时
@@ -100,35 +103,40 @@ function createInstance() {
   return instance
 }
 
+function getDefaultConfig(): AxiosRequestConfig {
+  const token = getToken()
+  const defaultConfig: AxiosRequestConfig = {
+    // 接口地址
+    baseURL: import.meta.env.VITE_BASE_URL,
+    // 请求头
+    headers: {
+      // 携带 Token
+      "Authorization": token ? `Bearer ${token}` : undefined,
+      "Content-Type": "application/json"
+    },
+    // 请求体
+    data: {},
+    // 请求超时
+    timeout: 20000,
+    // 跨域请求时是否携带 Cookies
+    withCredentials: false
+  }
+  return defaultConfig
+}
+
 /** 创建请求方法 */
 function createRequest(instance: AxiosInstance) {
   return <T>(config: AxiosRequestConfig): Promise<T> => {
-    const token = getToken()
     // 默认配置
-    const defaultConfig: AxiosRequestConfig = {
-      // 接口地址
-      baseURL: import.meta.env.VITE_BASE_URL,
-      // 请求头
-      headers: {
-        // 携带 Token
-        "Authorization": token ? `Bearer ${token}` : undefined,
-        "Content-Type": "application/json"
-      },
-      // 请求体
-      data: {},
-      // 请求超时
-      timeout: 20000,
-      // 跨域请求时是否携带 Cookies
-      withCredentials: false
-    }
+    // const defaultConfig: AxiosRequestConfig = getDefaultConfig()
     // 将默认配置 defaultConfig 和传入的自定义配置 config 进行合并成为 mergeConfig
-    const mergeConfig = merge(defaultConfig, config)
-    return instance(mergeConfig)
+    // const mergeConfig = merge(defaultConfig, config)
+    return instance(config)
   }
 }
 
 /** 用于请求的实例 */
-const instance = createInstance()
+export const instance = createInstance(getDefaultConfig)
 
 /** 用于请求的方法 */
 export const request = createRequest(instance)
