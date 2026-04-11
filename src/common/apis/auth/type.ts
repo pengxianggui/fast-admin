@@ -8,5 +8,3 @@ export interface Module {
 export interface ModuleTreeNode extends Module {
   children: ModuleTreeNode[]
 }
-
-export type ModuleTreeResponseData = ApiResponseData<ModuleTreeNode[]>

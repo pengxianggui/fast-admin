@@ -75,7 +75,7 @@ export const useUserStore = defineStore("user", () => {
     }
   }
 
-  return { token, roles, username, setToken, setInfo, getInfo, changeRoles, logout, resetToken }
+  return { token, roles, auths, username, setToken, setInfo, getInfo, changeRoles, logout, resetToken }
 })
 
 /**

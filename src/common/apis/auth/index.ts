@@ -1,5 +1,4 @@
-import type * as Auths from "./type"
-import type { Module } from "./type"
+import type { Module, ModuleTreeNode } from "./type"
 import { request } from "@/http/axios"
 
 /**
@@ -8,7 +7,7 @@ import { request } from "@/http/axios"
  * @param includeSelf 是否包含自身
  */
 export function getModuleTreeData(moduleId: number | null, includeSelf: boolean = true) {
-  return request<Auths.ModuleTreeResponseData>({
+  return request<ApiResponseData<ModuleTreeNode[]>>({
     url: "module/tree",
     method: "get",
     params: { moduleId, includeSelf }

@@ -6,7 +6,7 @@ import { FastTable, FastTableOption, util } from "fast-crud-ui3"
 import ModuleForm from "./module-form.vue"
 
 // 模块逻辑 ----------------------------------------------------------------------------
-const rootModuleId = 0
+const rootModuleId = 1
 const expandedKeys = ref<number[]>([])
 const moduleTree = ref<ModuleTreeNode[]>([])
 // 默认为根模块
@@ -88,7 +88,6 @@ const tableOption = reactive(new FastTableOption({
     return Promise.resolve()
   },
   beforeInsert({ /* fatRows, rows, */ editRows }) {
-    // TODO 赋值moduleId
     editRows.forEach((row: any) => {
       row.moduleId = activeModuleId.value
     })

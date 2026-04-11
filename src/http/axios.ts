@@ -1,5 +1,5 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios"
-import { getToken } from "@@/utils/local-storage"
+import { getLang, getToken } from "@@/utils/local-storage"
 import axios from "axios"
 import { get, merge } from "lodash-es"
 import { useUserStore } from "@/pinia/stores/user"
@@ -19,6 +19,10 @@ function createInstance(getConfig: () => AxiosRequestConfig) {
     // 发送之前
     (config) => {
       const baseConfig = getConfig()
+      const lang = getLang()
+      if (lang) {
+        config.headers["Accept-Language"] = lang // 用户自定义
+      }
       return merge({}, config, baseConfig)
     },
     // 发送失败

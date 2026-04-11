@@ -55,6 +55,16 @@ export function setActiveThemeName(themeName: ThemeName) {
 }
 // #endregion
 
+// #region 语言设置
+export function getLang() {
+  return localStorage.getItem(CacheKey.LANG) || "zh"
+}
+
+export function setLang(lang: "en" | "zh") {
+  localStorage.setItem(CacheKey.LANG, lang)
+}
+// #endregion
+
 // #region 标签栏
 export function getVisitedViews() {
   const json = localStorage.getItem(CacheKey.VISITED_VIEWS)

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { Role } from "@@/apis/role/type.ts"
 import { FastTableOption } from "fast-crud-ui3"
 
+const router = useRouter()
 const tableOption = reactive(new FastTableOption({
   context: this,
   baseUrl: `/role`,
@@ -10,7 +12,14 @@ const tableOption = reactive(new FastTableOption({
   }
 }))
 
-// TODO 角色绑定权限
+/**
+ * 去绑定权限
+ * @param role
+ */
+// eslint-disable-next-line unused-imports/no-unused-vars
+function toBindAuth(role: Role) {
+  router.push({ path: `/sys/role/bindAuth/${role.id}` })
+}
 </script>
 
 <template>
