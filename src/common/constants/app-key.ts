@@ -11,6 +11,12 @@ export enum LayoutModeEnum {
   LeftTop = "left-top"
 }
 
+/** 支持的语言 */
+export enum LocaleEnum {
+  ZhCN = "zh-CN",
+  En = "en"
+}
+
 /** 侧边栏打开状态常量 */
 export const SIDEBAR_OPENED = "opened"
 

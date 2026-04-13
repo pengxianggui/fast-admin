@@ -3,12 +3,13 @@ import { useTheme } from "@@/composables/useTheme"
 import { MagicStick } from "@element-plus/icons-vue"
 
 const { themeList, activeThemeName, setTheme } = useTheme()
+const { t } = useI18n()
 </script>
 
 <template>
   <el-dropdown trigger="click">
     <div>
-      <el-tooltip effect="dark" content="主题模式" placement="bottom">
+      <el-tooltip effect="dark" :content="t('theme.themeMode')" placement="bottom">
         <el-icon :size="20">
           <MagicStick />
         </el-icon>
@@ -22,7 +23,7 @@ const { themeList, activeThemeName, setTheme } = useTheme()
           :disabled="activeThemeName === theme.name"
           @click="(e: MouseEvent) => setTheme(e, theme.name)"
         >
-          <span>{{ theme.title }}</span>
+          <span>{{ t(`theme.${theme.name === 'normal' ? 'default' : theme.name === 'dark-blue' ? 'darkBlue' : theme.name}`) }}</span>
         </el-dropdown-item>
       </el-dropdown-menu>
     </template>

@@ -20,7 +20,7 @@
     "axios": "1.13.2",
     "dayjs": "1.11.19",
     "element-plus": "2.13.1",
-    "fast-crud-ui3": "^1.5.21-beta.1",
+    "fast-crud-ui3": "^1.5.22",
     "lodash-es": "4.17.22",
     "mitt": "3.0.1",
     "normalize.css": "8.0.1",
@@ -30,6 +30,7 @@
     "pinia": "3.0.4",
     "screenfull": "6.0.2",
     "vue": "3.5.27",
+    "vue-i18n": "11.3.2",
     "vue-router": "4.6.4"
   },
   "devDependencies": {

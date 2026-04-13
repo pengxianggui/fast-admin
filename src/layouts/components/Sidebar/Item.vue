@@ -4,12 +4,14 @@ import { isExternal } from "@@/utils/validate"
 import path from "path-browserify"
 import Link from "./Link.vue"
 
+const { item, basePath = "" } = defineProps<Props>()
+
+const { t } = useI18n()
+
 interface Props {
   item: RouteRecordRaw
   basePath?: string
 }
-
-const { item, basePath = "" } = defineProps<Props>()
 
 /** 是否始终显示根菜单 */
 const alwaysShowRootMenu = computed(() => item.meta?.alwaysShow)
@@ -53,7 +55,7 @@ function resolvePath(routePath: string) {
         <SvgIcon v-if="theOnlyOneChild.meta.svgIcon" :name="theOnlyOneChild.meta.svgIcon" class="svg-icon" />
         <component v-else-if="theOnlyOneChild.meta.elIcon" :is="theOnlyOneChild.meta.elIcon" class="el-icon" />
         <template v-if="theOnlyOneChild.meta.title" #title>
-          <span class="title">{{ theOnlyOneChild.meta.title }}</span>
+          <span class="title">{{ t(theOnlyOneChild.meta.title) }}</span>
         </template>
       </el-menu-item>
     </Link>
@@ -62,7 +64,7 @@ function resolvePath(routePath: string) {
     <template #title>
       <SvgIcon v-if="item.meta?.svgIcon" :name="item.meta.svgIcon" class="svg-icon" />
       <component v-else-if="item.meta?.elIcon" :is="item.meta.elIcon" class="el-icon" />
-      <span v-if="item.meta?.title" class="title">{{ item.meta.title }}</span>
+      <span v-if="item.meta?.title" class="title">{{ t(item.meta.title) }}</span>
     </template>
     <template v-if="item.children">
       <Item

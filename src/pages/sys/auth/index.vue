@@ -5,6 +5,8 @@ import * as AuthApi from "@@/apis/auth"
 import { FastTable, FastTableOption, util } from "fast-crud-ui3"
 import ModuleForm from "./module-form.vue"
 
+const { t } = useI18n()
+
 // 模块逻辑 ----------------------------------------------------------------------------
 const rootModuleId = 1
 const expandedKeys = ref<number[]>([])
@@ -30,7 +32,7 @@ function addModule(data: ModuleTreeNode) {
       parentId: data.id
     },
     dialogProps: {
-      title: "创建模块"
+      title: t("common.createModule")
     }
   }).then(() => {
     loadModuleTree()
@@ -43,20 +45,20 @@ function editModule(data: ModuleTreeNode) {
       module: data
     },
     dialogProps: {
-      title: "创建模块"
+      title: t("common.createModule")
     }
   }).then(() => {
     loadModuleTree()
   })
 }
 function deleteModule(node: any, data: ModuleTreeNode) {
-  ElMessageBox.confirm("确定要删除吗？", "提示", {
-    confirmButtonText: "确定",
-    cancelButtonText: "取消",
+  ElMessageBox.confirm(t("common.deleteConfirm"), t("common.tip"), {
+    confirmButtonText: t("common.confirm"),
+    cancelButtonText: t("common.cancel"),
     type: "warning"
   }).then(() => {
     AuthApi.deleteModule(data.id).then(() => {
-      ElMessage.success("删除成功")
+      ElMessage.success(t("common.deleteSuccess"))
       loadModuleTree()
     })
   })
@@ -145,14 +147,14 @@ onMounted(() => {
     <main class="right-main">
       <FastTable ref="tableRef" :option="tableOption">
         <!--        <fast-table-column prop="id" label="ID" width="120" /> -->
-        <fast-table-column prop="moduleName" label="模块" width="130" />
-        <fast-table-column-input prop="code" label="权限编码" width="180" required editable="insert" />
-        <fast-table-column-input prop="name" label="权限名" width="180" :filter="0" required />
-        <fast-table-column-textarea prop="description" label="描述" width="320" :show-length="20" />
-        <fast-table-column prop="createName" label="创建人" />
-        <fast-table-column prop="createTime" label="创建时间" width="180" />
-        <fast-table-column prop="updateName" label="最后更新人" />
-        <fast-table-column prop="updateTime" label="最后更新时间" width="180" />
+        <fast-table-column prop="moduleName" :label="t('table.moduleName')" width="130" />
+        <fast-table-column-input prop="code" :label="t('table.authCode')" width="180" required editable="insert" />
+        <fast-table-column-input prop="name" :label="t('table.authName')" width="180" :filter="0" required />
+        <fast-table-column-textarea prop="description" :label="t('table.description')" width="320" :show-length="20" />
+        <fast-table-column prop="createName" :label="t('table.createName')" />
+        <fast-table-column prop="createTime" :label="t('table.createTime')" width="180" />
+        <fast-table-column prop="updateName" :label="t('table.updateName')" />
+        <fast-table-column prop="updateTime" :label="t('table.updateTime')" width="180" />
       </FastTable>
     </main>
   </div>

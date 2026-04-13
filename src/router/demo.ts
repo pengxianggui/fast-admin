@@ -6,28 +6,20 @@ const demoRoutes: RouteRecordRaw[] = [
   {
     path: "/demo",
     component: Layouts,
-    redirect: "/demo/unocss",
+    redirect: "/demo/level2",
     name: "Demo",
     meta: {
-      title: "示例集合",
+      title: "menu.demo",
       elIcon: "DataBoard"
     },
     children: [
-      {
-        path: "unocss",
-        component: () => import("@/pages/demo/unocss/index.vue"),
-        name: "UnoCSS",
-        meta: {
-          title: "UnoCSS"
-        }
-      },
       {
         path: "level2",
         component: () => import("@/pages/demo/level2/index.vue"),
         redirect: "/demo/level2/level3",
         name: "Level2",
         meta: {
-          title: "二级路由",
+          title: "menu.level2",
           alwaysShow: true
         },
         children: [
@@ -36,7 +28,7 @@ const demoRoutes: RouteRecordRaw[] = [
             component: () => import("@/pages/demo/level2/level3/index.vue"),
             name: "Level3",
             meta: {
-              title: "三级路由",
+              title: "menu.level3",
               keepAlive: true
             }
           }
@@ -47,7 +39,7 @@ const demoRoutes: RouteRecordRaw[] = [
         redirect: "/demo/composable-demo/use-fetch-select",
         name: "ComposableDemo",
         meta: {
-          title: "组合式函数"
+          title: "menu.composableDemo"
         },
         children: [
           {
@@ -78,31 +70,6 @@ const demoRoutes: RouteRecordRaw[] = [
       }
     ]
   }
-  // {
-  //   path: "/link",
-  //   meta: {
-  //     title: "文档链接",
-  //     elIcon: "Link"
-  //   },
-  //   children: [
-  //     {
-  //       path: "https://juejin.cn/post/7445151895121543209",
-  //       component: () => {},
-  //       name: "Link1",
-  //       meta: {
-  //         title: "中文文档"
-  //       }
-  //     },
-  //     {
-  //       path: "https://juejin.cn/column/7207659644487139387",
-  //       component: () => {},
-  //       name: "Link2",
-  //       meta: {
-  //         title: "新手教程"
-  //       }
-  //     }
-  //   ]
-  // }
 ]
 
 export default demoRoutes

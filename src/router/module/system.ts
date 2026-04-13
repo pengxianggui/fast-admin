@@ -1,6 +1,5 @@
 import type { RouteRecordRaw } from "vue-router"
 
-// 系统管理
 const Layouts = () => import("@/layouts/index.vue")
 
 const sysManageRoutes: RouteRecordRaw[] = [
@@ -10,7 +9,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
     redirect: "/sys/user",
     name: "Sys",
     meta: {
-      title: "系统管理",
+      title: "menu.systemManager",
       elIcon: "Setting"
     },
     children: [
@@ -19,7 +18,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/user/index.vue"),
         name: "SysUser",
         meta: {
-          title: "用户管理"
+          title: "menu.userManager"
         }
       },
       {
@@ -27,7 +26,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/user/bind-role.vue"),
         name: "UserBindRole",
         meta: {
-          title: "绑定角色",
+          title: "menu.bindRole",
           hidden: true
         }
       },
@@ -36,7 +35,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/role/index.vue"),
         name: "SysRole",
         meta: {
-          title: "角色管理"
+          title: "menu.roleManager"
         }
       },
       {
@@ -44,7 +43,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/role/bind-auth.vue"),
         name: "RoleBindAuth",
         meta: {
-          title: "绑定权限",
+          title: "menu.bindAuth",
           hidden: true
         }
       },
@@ -53,7 +52,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/auth/index.vue"),
         name: "SysAuth",
         meta: {
-          title: "权限管理"
+          title: "menu.authManager"
         }
       }
     ]

@@ -1,13 +1,11 @@
 <script lang="ts" setup>
-// 非管理员首页
-import SvgDashboard from "../images/dashboard.svg?component" // vite-svg-loader 插件的功能
+import SvgDashboard from "../images/dashboard.svg?component"
 </script>
 
 <template>
-  <!-- TODO 定制化(非管理员)首页 -->
   <div class="app-container center">
     <SvgDashboard class="svg" />
-    <p>欢迎来到首页</p>
+    <p>{{ $t('dashboard.generalWelcome') }}</p>
   </div>
 </template>
 

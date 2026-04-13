@@ -1,15 +1,18 @@
 <script lang="ts" setup>
 import type { FormRules } from "element-plus"
 import type { LoginRequestData } from "./apis/type"
+import LangSwitch from "@@/components/LangSwitch/index.vue"
 import ThemeSwitch from "@@/components/ThemeSwitch/index.vue"
 import { /* Key, Loading, */ Lock, /* Picture, */User } from "@element-plus/icons-vue"
+import { usePermissionStore } from "@/pinia/stores/permission.ts"
 import { useSettingsStore } from "@/pinia/stores/settings"
 import { useUserStore } from "@/pinia/stores/user"
+import { routerConfig } from "@/router/config.ts"
 import { /* getCaptchaApi, */loginApi } from "./apis"
 import Owl from "./components/Owl.vue"
 import { useFocus } from "./composables/useFocus"
-import { routerConfig } from "@/router/config.ts"
-import {usePermissionStore} from "@/pinia/stores/permission.ts";
+
+const { t } = useI18n()
 
 const route = useRoute()
 
@@ -21,41 +24,29 @@ const settingsStore = useSettingsStore()
 
 const { isFocus, handleBlur, handleFocus } = useFocus()
 
-/** 登录表单元素的引用 */
 const loginFormRef = useTemplateRef("loginFormRef")
 
-/** 登录按钮 Loading */
 const loading = ref(false)
 
-/** 验证码图片 URL */
-// const codeUrl = ref("")
-
-/** 登录表单数据 */
 const loginFormData: LoginRequestData = reactive({
   username: "",
   password: ""
-  // code: ""
 })
 
-/** 登录表单校验规则 */
-const loginFormRules: FormRules = {
+const loginFormRules = computed<FormRules>(() => ({
   username: [
-    { required: true, message: "请输入用户名", trigger: "blur" }
+    { required: true, message: t("login.usernameRequired"), trigger: "blur" }
   ],
   password: [
-    { required: true, message: "请输入密码", trigger: "blur" }
-    // { min: 8, max: 16, message: "长度在 8 到 16 个字符", trigger: "blur" }
+    { required: true, message: t("login.passwordRequired"), trigger: "blur" }
   ]
-  // code: [
-  //   { required: true, message: "请输入验证码", trigger: "blur" }
-  // ]
-}
+}))
 
 /** 登录 */
 function handleLogin() {
   loginFormRef.value?.validate((valid) => {
     if (!valid) {
-      ElMessage.error("表单校验不通过")
+      ElMessage.error(t("login.validationFailed"))
       return
     }
     loading.value = true
@@ -96,7 +87,10 @@ function handleLogin() {
 
 <template>
   <div class="login-container">
-    <ThemeSwitch v-if="settingsStore.showThemeSwitch" class="theme-switch" />
+    <div class="opr-bar">
+      <ThemeSwitch v-if="settingsStore.showThemeSwitch" />
+      <LangSwitch v-if="settingsStore.showLangSwitch" />
+    </div>
     <Owl :close-eyes="isFocus" />
     <div class="login-card">
       <div class="title">
@@ -107,7 +101,7 @@ function handleLogin() {
           <el-form-item prop="username">
             <el-input
               v-model.trim="loginFormData.username"
-              placeholder="用户名"
+              :placeholder="t('login.username')"
               type="text"
               tabindex="1"
               :prefix-icon="User"
@@ -117,7 +111,7 @@ function handleLogin() {
           <el-form-item prop="password">
             <el-input
               v-model.trim="loginFormData.password"
-              placeholder="密码"
+              :placeholder="t('login.password')"
               type="password"
               tabindex="2"
               :prefix-icon="Lock"
@@ -158,7 +152,7 @@ function handleLogin() {
           </el-form-item>
           -->
           <el-button :loading="loading" type="primary" size="large" @click.prevent="handleLogin">
-            登 录
+            {{ t('login.login') }}
           </el-button>
         </el-form>
       </div>
@@ -174,12 +168,28 @@ function handleLogin() {
   align-items: center;
   width: 100%;
   min-height: 100%;
+
+  .opr-bar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    & > * {
+      margin-left: 10px;
+    }
+  }
+
   .theme-switch {
     position: fixed;
     top: 5%;
     right: 5%;
     cursor: pointer;
   }
+
   .login-card {
     width: 480px;
     max-width: 90%;
@@ -187,20 +197,25 @@ function handleLogin() {
     box-shadow: 0 0 10px #dcdfe6;
     background-color: var(--el-bg-color);
     overflow: hidden;
+
     .title {
       display: flex;
       justify-content: center;
       align-items: center;
       height: 150px;
+
       img {
         height: 100%;
       }
     }
+
     .content {
       padding: 20px 50px 50px 50px;
+
       :deep(.el-input-group__append) {
         padding: 0;
         overflow: hidden;
+
         .el-image {
           width: 100px;
           height: 40px;
@@ -210,6 +225,7 @@ function handleLogin() {
           text-align: center;
         }
       }
+
       .el-button {
         width: 100%;
         margin-top: 10px;

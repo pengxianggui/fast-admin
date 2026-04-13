@@ -16,6 +16,8 @@ const { isMobile } = useDevice()
 
 const { isTop } = useLayoutMode()
 
+const { t } = useI18n()
+
 const router = useRouter()
 
 const appStore = useAppStore()
@@ -74,10 +76,10 @@ function logout() {
             </a>
             -->
             <el-dropdown-item @click="toPersonCenter">
-              个人中心
+              {{ t('profile.personCenter') }}
             </el-dropdown-item>
             <el-dropdown-item divided @click="logout">
-              退出登录
+              {{ t('profile.logout') }}
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>

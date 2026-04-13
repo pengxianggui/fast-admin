@@ -9,6 +9,8 @@ const { isLeft } = useLayoutMode()
 
 const settingsStore = useSettingsStore()
 
+const { t } = useI18n()
+
 // 使用 storeToRefs 将提取的属性保持其响应性
 const {
   showTagsView,
@@ -25,20 +27,19 @@ const {
   showColorWeakness
 } = storeToRefs(settingsStore)
 
-/** 定义 switch 设置项 */
-const switchSettings = {
-  "显示标签栏": showTagsView,
-  "显示 Logo": showLogo,
-  "固定 Header": fixedHeader,
-  "显示页脚": showFooter,
-  "显示消息通知": showNotify,
-  "显示切换主题按钮": showThemeSwitch,
-  "显示全屏按钮": showScreenfull,
-  "显示搜索按钮": showSearchMenu,
-  "是否缓存标签栏": cacheTagsView,
-  "开启系统水印": showWatermark,
-  "显示灰色模式": showGreyMode,
-  "显示色弱模式": showColorWeakness
+const switchSettings: Record<string, Ref<boolean>> = {
+  [t("settings.showTagsView")]: showTagsView,
+  [t("settings.showLogo")]: showLogo,
+  [t("settings.fixedHeader")]: fixedHeader,
+  [t("settings.showFooter")]: showFooter,
+  [t("settings.showNotify")]: showNotify,
+  [t("settings.showThemeSwitch")]: showThemeSwitch,
+  [t("settings.showScreenfull")]: showScreenfull,
+  [t("settings.showSearchMenu")]: showSearchMenu,
+  [t("settings.cacheTagsView")]: cacheTagsView,
+  [t("settings.showWatermark")]: showWatermark,
+  [t("settings.showGreyMode")]: showGreyMode,
+  [t("settings.showColorWeakness")]: showColorWeakness
 }
 
 // 非左侧模式时，Header 都是 fixed 布局
@@ -55,16 +56,16 @@ function resetLayoutsConfig() {
 
 <template>
   <div class="setting-container">
-    <h4>布局配置</h4>
+    <h4>{{ t('settings.layoutConfig') }}</h4>
     <SelectLayoutMode />
     <el-divider />
-    <h4>功能配置</h4>
+    <h4>{{ t('settings.featureConfig') }}</h4>
     <div v-for="(settingValue, settingName, index) in switchSettings" :key="index" class="setting-item">
       <span class="setting-name">{{ settingName }}</span>
-      <el-switch v-model="settingValue.value" :disabled="!isLeft && settingName === '固定 Header'" />
+      <el-switch v-model="settingValue.value" :disabled="!isLeft && settingName === t('settings.fixedHeader')" />
     </div>
     <el-button type="danger" :icon="Refresh" @click="resetLayoutsConfig">
-      重 置
+      {{ t('settings.reset') }}
     </el-button>
   </div>
 </template>

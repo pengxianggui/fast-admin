@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { useWatermark } from "@@/composables/useWatermark"
 
+const { t } = useI18n()
+
 const localRef = useTemplateRef("localRef")
 
 const { setWatermark, clearWatermark } = useWatermark(localRef)
@@ -11,34 +13,34 @@ const { setWatermark: setGlobalWatermark, clearWatermark: clearGlobalWatermark }
 <template>
   <div class="app-container">
     <el-alert
-      title="示例说明"
+      :title="t('common.exampleDesc')"
       type="primary"
-      description="通过调用 composable 开启或关闭水印，支持局部、全局、自定义样式（颜色、透明度、字体大小、字体、倾斜角度等），并自带防御（防删、防隐藏）和自适应功能"
+      :description="t('demo.watermarkDesc')"
       show-icon
     />
-    <el-card header="示例" shadow="never">
+    <el-card :header="t('common.example')" shadow="never">
       <div ref="localRef" class="local" />
       <template #footer>
         <el-button-group>
-          <el-button type="primary" @click="setWatermark('局部水印', { color: '#409eff' })">
-            创建局部水印
+          <el-button type="primary" @click="setWatermark(t('demo.localWatermark'), { color: '#409eff' })">
+            {{ t('demo.createLocalWatermark') }}
           </el-button>
-          <el-button type="warning" @click="setWatermark('没有防御功能的局部水印', { color: '#e6a23c', defense: false })">
-            创建无防御局部水印
+          <el-button type="warning" @click="setWatermark(t('demo.localWatermarkNoDefense'), { color: '#e6a23c', defense: false })">
+            {{ t('demo.createLocalWatermarkNoDefense') }}
           </el-button>
           <el-button type="danger" @click="clearWatermark">
-            清除局部水印
+            {{ t('demo.clearLocalWatermark') }}
           </el-button>
         </el-button-group>
         <el-button-group>
-          <el-button type="primary" @click="setGlobalWatermark('全局水印', { color: '#409eff' })">
-            创建全局水印
+          <el-button type="primary" @click="setGlobalWatermark(t('demo.globalWatermark'), { color: '#409eff' })">
+            {{ t('demo.createGlobalWatermark') }}
           </el-button>
-          <el-button type="warning" @click="setGlobalWatermark('没有防御功能的全局水印', { color: '#e6a23c', defense: false })">
-            创建无防御全局水印
+          <el-button type="warning" @click="setGlobalWatermark(t('demo.globalWatermarkNoDefense'), { color: '#e6a23c', defense: false })">
+            {{ t('demo.createGlobalWatermarkNoDefense') }}
           </el-button>
           <el-button type="danger" @click="clearGlobalWatermark">
-            清除全局水印
+            {{ t('demo.clearGlobalWatermark') }}
           </el-button>
         </el-button-group>
       </template>

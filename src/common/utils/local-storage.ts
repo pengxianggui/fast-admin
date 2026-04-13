@@ -1,10 +1,11 @@
 // 统一处理 localStorage
 
 import type { ThemeName } from "@@/composables/useTheme"
-import type { SidebarClosed, SidebarOpened } from "@@/constants/app-key"
+import type { LocaleEnum, SidebarClosed, SidebarOpened } from "@@/constants/app-key"
 import type { LayoutsConfig } from "@/layouts/config"
 import type { TagView } from "@/pinia/stores/tags-view"
 import { CacheKey } from "@@/constants/cache-key"
+import { layoutsConfig } from "@/layouts/config"
 
 // #region Token
 export function getToken() {
@@ -23,7 +24,7 @@ export function removeToken() {
 // #region 系统布局配置
 export function getLayoutsConfig() {
   const json = localStorage.getItem(CacheKey.CONFIG_LAYOUT)
-  return json ? (JSON.parse(json) as LayoutsConfig) : null
+  return json ? (JSON.parse(json) as LayoutsConfig) : {}
 }
 
 export function setLayoutsConfig(settings: LayoutsConfig) {
@@ -57,10 +58,10 @@ export function setActiveThemeName(themeName: ThemeName) {
 
 // #region 语言设置
 export function getLang() {
-  return localStorage.getItem(CacheKey.LANG) || "zh"
+  return localStorage.getItem(CacheKey.LANG) || layoutsConfig.defaultLocale
 }
 
-export function setLang(lang: "en" | "zh") {
+export function setLang(lang: LocaleEnum) {
   localStorage.setItem(CacheKey.LANG, lang)
 }
 // #endregion

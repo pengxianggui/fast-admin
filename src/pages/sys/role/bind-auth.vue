@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// TODO 给角色绑定权限
+const { t } = useI18n()
 </script>
 
 <template>
-  <div>绑定权限</div>
+  <div>{{ t('menu.bindAuth') }}</div>
 </template>
 
 <style scoped lang="scss">

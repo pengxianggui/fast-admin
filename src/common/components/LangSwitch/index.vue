@@ -1,20 +1,20 @@
 <script setup lang="ts">
+import { LocaleEnum } from "@@/constants/app-key"
 import { getLang, setLang } from "@@/utils/local-storage"
 
-const lang = ref<"en" | "zh">(getLang() as "en" | "zh")
+const lang = ref<LocaleEnum>(getLang() as LocaleEnum)
 
 function toggleLang() {
-  const newLang = lang.value === "zh" ? "en" : "zh"
+  const newLang = lang.value === LocaleEnum.ZhCN ? LocaleEnum.En : LocaleEnum.ZhCN
   lang.value = newLang
   setLang(newLang)
-  // 触发一个自定义事件，通知其他组件语言已更改
   window.dispatchEvent(new CustomEvent("lang-change", { detail: { lang: newLang } }))
 }
 </script>
 
 <template>
-  <div class="lang-switch" @click="toggleLang" :title="lang === 'zh' ? 'change to En' : '切换为中文'">
-    {{ lang === "zh" ? "中" : "En" }}
+  <div class="lang-switch" @click="toggleLang" :title="lang === LocaleEnum.ZhCN ? 'Switch to English' : '切换为中文'">
+    {{ lang === LocaleEnum.ZhCN ? "中" : "En" }}
   </div>
 </template>
 

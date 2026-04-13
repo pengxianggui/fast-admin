@@ -1,4 +1,4 @@
-import { LayoutModeEnum } from "@@/constants/app-key"
+import { LayoutModeEnum, LocaleEnum } from "@@/constants/app-key"
 import { getLayoutsConfig } from "@@/utils/local-storage"
 
 /** 项目配置类型 */
@@ -33,6 +33,8 @@ export interface LayoutsConfig {
   showGreyMode: boolean
   /** 是否显示色弱模式 */
   showColorWeakness: boolean
+  /** 默认语言 */
+  defaultLocale: LocaleEnum
 }
 
 /** 默认配置 */
@@ -51,8 +53,11 @@ const DEFAULT_CONFIG: LayoutsConfig = {
   cacheTagsView: false,
   showWatermark: false,
   showGreyMode: false, // 918可打开
-  showColorWeakness: false
+  showColorWeakness: false,
+  defaultLocale: LocaleEnum.ZhCN
 }
 
 /** 项目配置 */
-export const layoutsConfig: LayoutsConfig = { ...DEFAULT_CONFIG, ...getLayoutsConfig() }
+const userConfig = getLayoutsConfig() as LayoutsConfig
+const { showSettings, ...customConfig } = userConfig
+export const layoutsConfig: LayoutsConfig = { ...DEFAULT_CONFIG, ...customConfig }

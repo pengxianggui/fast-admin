@@ -58,7 +58,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/dashboard/index.vue"),
         name: "Dashboard",
         meta: {
-          title: "首页",
+          title: "menu.dashboard",
           svgIcon: "dashboard",
           affix: true
         }
@@ -68,7 +68,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/person-center/index.vue"),
         name: "PersonCenter",
         meta: {
-          title: "个人中心",
+          title: "menu.personCenter",
           hidden: true
         }
       }
@@ -90,9 +90,8 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     redirect: "/permission/page-level",
     name: "Permission",
     meta: {
-      title: "权限演示",
+      title: "menu.permissionDemo",
       elIcon: "Lock",
-      // 可以在根路由中设置角色
       roles: ["admin", "editor"],
       alwaysShow: true
     },
@@ -102,8 +101,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/demo/permission/page-level.vue"),
         name: "PermissionPageLevel",
         meta: {
-          title: "页面级",
-          // 或者在子路由中设置角色
+          title: "menu.pageLevel",
           roles: ["admin"]
         }
       },
@@ -112,8 +110,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/demo/permission/button-level.vue"),
         name: "PermissionButtonLevel",
         meta: {
-          title: "按钮级",
-          // 如果未设置角色，则表示：该页面不需要权限，但会继承根路由的角色
+          title: "menu.buttonLevel",
           roles: undefined
         }
       }

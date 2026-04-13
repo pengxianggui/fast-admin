@@ -2,11 +2,14 @@
 import type { RoleWithAuths } from "@@/apis/role/type.ts"
 import * as RoleApi from "@@/apis/role/index.ts"
 
+const props = defineProps<Props>()
+
+const { t } = useI18n()
+
 interface Props {
   id: number
 }
 
-const props = defineProps<Props>()
 const roleWithAuths = ref<RoleWithAuths>({} as RoleWithAuths)
 /**
  * 获取角色及角色拥有的权限
@@ -31,7 +34,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>绑定角色</div>
+  <div>{{ t('menu.bindRole') }}</div>
 </template>
 
 <style scoped lang="scss">

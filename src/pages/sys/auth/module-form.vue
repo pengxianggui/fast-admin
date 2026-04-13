@@ -4,13 +4,17 @@ import type { FormInstance } from "element-plus"
 import * as AuthApi from "@@/apis/auth"
 import { ref, watch } from "vue"
 
+const props = defineProps<Props>()
+
+const emit = defineEmits(["ok", "cancel"])
+
+const { t } = useI18n()
+
 interface Props {
   module?: Module | null
   parentId?: number | null
 }
 
-const props = defineProps<Props>()
-const emit = defineEmits(["ok", "cancel"])
 const formRef = useTemplateRef<FormInstance>("formRef")
 const module = ref<Module>({
   id: null as any,
@@ -34,7 +38,7 @@ function handleSubmit() {
   formRef.value.validate((valid) => {
     if (valid) {
       AuthApi.saveModule(module.value).then(() => {
-        ElMessage.success(`${module.value.id ? "更新" : "添加"}成功`)
+        ElMessage.success(`${module.value.id ? t("common.updateSuccess") : t("common.addSuccess")}`)
         emit("ok", { ...module.value })
       })
     }
@@ -47,18 +51,18 @@ function handleCancel() {
 
 <template>
   <el-form ref="formRef" :model="module" label-width="100px">
-    <el-form-item label="模块名" prop="name" required>
+    <el-form-item :label="t('form.moduleName')" prop="name" required>
       <el-input v-model="module.name" />
     </el-form-item>
-    <el-form-item label="模块描述" prop="description">
+    <el-form-item :label="t('form.moduleDescription')" prop="description">
       <el-input v-model="module.description" />
     </el-form-item>
     <el-form-item>
       <el-button type="primary" @click="handleSubmit">
-        提交
+        {{ t('common.submit') }}
       </el-button>
       <el-button @click="handleCancel">
-        取消
+        {{ t('common.cancel') }}
       </el-button>
     </el-form-item>
   </el-form>

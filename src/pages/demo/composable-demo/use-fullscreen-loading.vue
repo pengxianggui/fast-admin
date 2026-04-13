@@ -2,6 +2,8 @@
 import { useFullscreenLoading } from "@@/composables/useFullscreenLoading"
 import { getErrorApi, getSuccessApi } from "./apis/use-fullscreen-loading"
 
+const { t } = useI18n()
+
 const svg = `
   <path class="path" d="
     M 30 15
@@ -14,18 +16,15 @@ const svg = `
 `
 
 const options = {
-  text: "即将发生错误...",
+  text: t("demo.errorLoading"),
   background: "#F56C6C20",
   svg,
   svgViewBox: "-10, -10, 50, 50"
 }
 
 async function querySuccess() {
-  // 注意：
-  // 1. getSuccessApi 是一个函数而非函数调用
-  // 2. 如需给 getSuccessApi 函数传递参数，请在后面的括号中进行（真正的 getSuccessApi 调用）
   const res = await useFullscreenLoading(getSuccessApi)([1, 2, 3])
-  ElMessage.success(`${res.message}，传参为 ${res.data.list.toString()}`)
+  ElMessage.success(t("demo.successMessage", { message: res.message, params: res.data.list.toString() }))
 }
 
 async function queryError() {
@@ -40,17 +39,17 @@ async function queryError() {
 <template>
   <div class="app-container">
     <el-alert
-      title="示例说明"
+      :title="t('common.exampleDesc')"
       type="primary"
-      description="通过将要执行的函数传递给 composable，让 composable 自动开启全屏 loading，函数执行结束后自动关闭 loading"
+      :description="t('demo.fullscreenLoadingDesc')"
       show-icon
     />
-    <el-card header="示例" shadow="never">
+    <el-card :header="t('common.example')" shadow="never">
       <el-button type="primary" @click="querySuccess">
-        查询成功
+        {{ t('demo.querySuccess') }}
       </el-button>
       <el-button type="danger" @click="queryError">
-        查询失败
+        {{ t('demo.queryFail') }}
       </el-button>
     </el-card>
   </div>

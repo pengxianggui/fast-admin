@@ -8,6 +8,10 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const menuRoutes = computed(() => props.data.filter(item => item.meta?.hidden !== true))
+
+const { t } = useI18n()
+
 /** 选中的菜单 */
 const modelValue = defineModel<RouteRecordNameGeneric | undefined>({ required: true })
 
@@ -69,7 +73,7 @@ defineExpose({ getScrollTop })
   <!-- 外层 div 不能删除，是用来接收父组件 click 事件的 -->
   <div>
     <div
-      v-for="(item, index) in props.data"
+      v-for="(item, index) in menuRoutes"
       :key="index"
       :ref="`resultItemRef${index}`"
       class="result-item"
@@ -79,7 +83,7 @@ defineExpose({ getScrollTop })
       <SvgIcon v-if="item.meta?.svgIcon" :name="item.meta.svgIcon" class="svg-icon" />
       <component v-else-if="item.meta?.elIcon" :is="item.meta.elIcon" class="el-icon" />
       <span class="result-item-title">
-        {{ item.meta?.title }}
+        {{ t(item.meta?.title!) }}
       </span>
       <SvgIcon v-if="modelValue && modelValue === item.name" name="keyboard-enter" class="svg-icon" />
     </div>

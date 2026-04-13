@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { FastTableOption } from "fast-crud-ui3"
 
+const { t } = useI18n()
+
 const tableOption = reactive(new FastTableOption({
   context: this,
   baseUrl: `/user`,
@@ -9,21 +11,19 @@ const tableOption = reactive(new FastTableOption({
     flexHeight: true
   }
 }))
-
-// TODO 用户绑定角色
 </script>
 
 <template>
   <fast-table class="app-container" :option="tableOption">
-    <fast-table-column prop="id" label="ID" width="120" />
-    <fast-table-column-input prop="username" label="用户名" :filter="0" required editable="insert" />
-    <fast-table-column-input prop="phone" label="手机号" />
-    <fast-table-column-input prop="realName" label="姓名" />
-    <fast-table-column-input prop="nickName" label="昵称" />
-    <fast-table-column prop="createName" label="创建人" :editable="false" />
-    <fast-table-column prop="createTime" label="创建时间" width="180" />
-    <fast-table-column prop="updateName" label="最后更新人" />
-    <fast-table-column prop="updateTime" label="最后更新时间" width="180" />
+    <fast-table-column prop="id" :label="t('table.id')" width="120" />
+    <fast-table-column-input prop="username" :label="t('table.username')" :filter="0" required editable="insert" />
+    <fast-table-column-input prop="phone" :label="t('table.phone')" />
+    <fast-table-column-input prop="realName" :label="t('table.realName')" />
+    <fast-table-column-input prop="nickName" :label="t('table.nickName')" />
+    <fast-table-column prop="createName" :label="t('table.createName')" :editable="false" />
+    <fast-table-column-date-picker prop="createTime" :label="t('table.createTime')" width="180" />
+    <fast-table-column prop="updateName" :label="t('table.updateName')" />
+    <fast-table-column-date-picker prop="updateTime" :label="t('table.updateTime')" width="180" />
   </fast-table>
 </template>
 

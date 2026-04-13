@@ -14,6 +14,8 @@ const router = useRouter()
 
 const { isMobile } = useDevice()
 
+const { t } = useI18n()
+
 const inputRef = useTemplateRef("inputRef")
 
 const scrollbarRef = useTemplateRef("scrollbarRef")
@@ -39,7 +41,7 @@ const menus = computed(() => cloneDeep(usePermissionStore().routes))
 const handleSearch = debounce(() => {
   const flatMenus = flatTree(menus.value)
   const _keywords = keyword.value.toLocaleLowerCase().trim()
-  result.value = flatMenus.filter(menu => keyword.value ? menu.meta?.title?.toLocaleLowerCase().includes(_keywords) : false)
+  result.value = flatMenus.filter(menu => keyword.value ? t(menu.meta?.title ?? "").toLocaleLowerCase().includes(_keywords) || (menu.meta?.title ?? "").toLocaleLowerCase().includes(_keywords) : false)
   // 默认选中搜索结果的第一项
   const length = result.value?.length
   activeRouteName.value = length > 0 ? result.value[0].name : undefined
@@ -129,11 +131,11 @@ function handleEnter() {
   const name = activeRouteName.value
   const path = result.value.find(item => item.name === name)?.path
   if (path && isExternal(path)) return window.open(path, "_blank", "noopener, noreferrer")
-  if (!name) return ElMessage.warning("无法通过搜索进入该菜单，请为对应的路由设置唯一的 Name")
+  if (!name) return ElMessage.warning(t("searchMenu.cannotEnter"))
   try {
     router.push({ name })
   } catch {
-    return ElMessage.warning("该菜单有必填的动态参数，无法通过搜索进入")
+    return ElMessage.warning(t("searchMenu.dynamicParams"))
   }
   handleClose()
 }
@@ -159,14 +161,14 @@ function handleReleaseUpOrDown() {
     @keydown.enter="handleEnter"
     @keyup.up.down="handleReleaseUpOrDown"
   >
-    <el-input ref="inputRef" v-model="keyword" placeholder="搜索菜单" size="large" clearable @input="handleSearch">
+    <el-input ref="inputRef" v-model="keyword" :placeholder="t('searchMenu.placeholder')" size="large" clearable @input="handleSearch">
       <template #prefix>
         <SvgIcon name="search" class="svg-icon" />
       </template>
     </el-input>
-    <el-empty v-if="result.length === 0" description="暂无搜索结果" :image-size="100" />
+    <el-empty v-if="result.length === 0" :description="t('searchMenu.noResults')" :image-size="100" />
     <template v-else>
-      <p>搜索结果</p>
+      <p>{{ t('searchMenu.searchResults') }}</p>
       <el-scrollbar ref="scrollbarRef" max-height="40vh" always>
         <Result
           ref="resultRef"

@@ -6,7 +6,7 @@ import SwitchRoles from "./components/SwitchRoles.vue"
 <template>
   <div class="app-container">
     <SwitchRoles />
-    <el-card header="权限指令 v-role 示例" shadow="never" class="margin-top-20">
+    <el-card :header="$t('permission.vRoleExample')" shadow="never" class="margin-top-20">
       <el-button v-role="['admin']">
         admin
       </el-button>
@@ -14,10 +14,9 @@ import SwitchRoles from "./components/SwitchRoles.vue"
         admin 和 editor
       </el-button>
     </el-card>
-    <el-card header="权限函数 checkPermission 示例" shadow="never" class="margin-top-20">
+    <el-card :header="$t('permission.checkPermissionExample')" shadow="never" class="margin-top-20">
       <el-text type="warning" size="large">
-        Element Plus 的 el-tab-pane 和 el-table-column 以及其它动态渲染 DOM 的场景不适合使用 v-role/v-auth
-        这种情况下你可以通过 v-if + checkPermission 来实现
+        {{ $t('permission.dynamicRenderTip') }}
       </el-text>
       <el-tabs type="border-card" class="margin-top-20">
         <el-tab-pane v-if="checkRole(['admin'])" label="admin">

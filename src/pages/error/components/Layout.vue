@@ -5,7 +5,7 @@
     </div>
     <router-link to="/">
       <el-button type="primary">
-        回到首页
+        {{ $t('error.backToHome') }}
       </el-button>
     </router-link>
   </div>
