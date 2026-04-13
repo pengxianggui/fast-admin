@@ -83,39 +83,39 @@ export const constantRoutes: RouteRecordRaw[] = [
  * @description 必须带有唯一的 Name 属性
  */
 export const dynamicRoutes: RouteRecordRaw[] = [
-  ...sysManageRoutes,
-  {
-    path: "/permission",
-    component: Layouts,
-    redirect: "/permission/page-level",
-    name: "Permission",
-    meta: {
-      title: "menu.permissionDemo",
-      elIcon: "Lock",
-      roles: ["admin", "editor"],
-      alwaysShow: true
-    },
-    children: [
-      {
-        path: "page-level",
-        component: () => import("@/pages/demo/permission/page-level.vue"),
-        name: "PermissionPageLevel",
-        meta: {
-          title: "menu.pageLevel",
-          roles: ["admin"]
-        }
-      },
-      {
-        path: "button-level",
-        component: () => import("@/pages/demo/permission/button-level.vue"),
-        name: "PermissionButtonLevel",
-        meta: {
-          title: "menu.buttonLevel",
-          roles: undefined
-        }
-      }
-    ]
-  }
+  ...sysManageRoutes
+  // {
+  //   path: "/permission",
+  //   component: Layouts,
+  //   redirect: "/permission/page-level",
+  //   name: "Permission",
+  //   meta: {
+  //     title: "menu.permissionDemo",
+  //     elIcon: "Lock",
+  //     roles: ["admin", "editor"],
+  //     alwaysShow: true
+  //   },
+  //   children: [
+  //     {
+  //       path: "page-level",
+  //       component: () => import("@/pages/demo/permission/page-level.vue"),
+  //       name: "PermissionPageLevel",
+  //       meta: {
+  //         title: "menu.pageLevel",
+  //         roles: ["admin"]
+  //       }
+  //     },
+  //     {
+  //       path: "button-level",
+  //       component: () => import("@/pages/demo/permission/button-level.vue"),
+  //       name: "PermissionButtonLevel",
+  //       meta: {
+  //         title: "menu.buttonLevel",
+  //         roles: undefined
+  //       }
+  //     }
+  //   ]
+  // }
 ]
 
 /** 路由实例 */

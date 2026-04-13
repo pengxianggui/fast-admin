@@ -10,7 +10,8 @@ const sysManageRoutes: RouteRecordRaw[] = [
     name: "Sys",
     meta: {
       title: "menu.systemManager",
-      elIcon: "Setting"
+      elIcon: "Setting",
+      roles: ["admin"]
     },
     children: [
       {
@@ -18,7 +19,8 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/user/index.vue"),
         name: "SysUser",
         meta: {
-          title: "menu.userManager"
+          title: "menu.userManager",
+          roles: ["admin"]
         }
       },
       {
@@ -26,7 +28,8 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/role/index.vue"),
         name: "SysRole",
         meta: {
-          title: "menu.roleManager"
+          title: "menu.roleManager",
+          roles: ["admin"]
         }
       },
       {
@@ -35,7 +38,8 @@ const sysManageRoutes: RouteRecordRaw[] = [
         name: "RoleBindAuth",
         meta: {
           title: "menu.bindAuth",
-          hidden: true
+          hidden: true,
+          roles: ["admin"]
         }
       },
       {
@@ -43,8 +47,9 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/auth/index.vue"),
         name: "SysAuth",
         meta: {
-          hidden: true, // 暂时不放开
-          title: "menu.authManager"
+          hidden: true, // 暂时不放开菜单
+          title: "menu.authManager",
+          roles: ["admin"]
         }
       }
     ]

@@ -28,6 +28,7 @@ function handleLangChange(event: Event) {
   i18n.global.locale.value = customEvent.detail.lang
   setLanguage(customEvent.detail.lang)
   locale.value = customEvent.detail.lang
+  // location.reload() // 防止fastcrud内部部分文案未更新
 }
 
 // 在组件挂载时添加事件监听
