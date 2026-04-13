@@ -22,15 +22,6 @@ const sysManageRoutes: RouteRecordRaw[] = [
         }
       },
       {
-        path: "user/:id/bind-role",
-        component: () => import("@/pages/sys/user/bind-role.vue"),
-        name: "UserBindRole",
-        meta: {
-          title: "menu.bindRole",
-          hidden: true
-        }
-      },
-      {
         path: "role",
         component: () => import("@/pages/sys/role/index.vue"),
         name: "SysRole",
@@ -52,6 +43,7 @@ const sysManageRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/sys/auth/index.vue"),
         name: "SysAuth",
         meta: {
+          hidden: true, // 暂时不放开
           title: "menu.authManager"
         }
       }

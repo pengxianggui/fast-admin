@@ -147,10 +147,10 @@ onMounted(() => {
     <main class="right-main">
       <FastTable ref="tableRef" :option="tableOption">
         <!--        <fast-table-column prop="id" label="ID" width="120" /> -->
-        <fast-table-column prop="moduleName" :label="t('table.moduleName')" width="130" />
-        <fast-table-column-input prop="code" :label="t('table.authCode')" width="180" required editable="insert" />
-        <fast-table-column-input prop="name" :label="t('table.authName')" width="180" :filter="0" required />
-        <fast-table-column-textarea prop="description" :label="t('table.description')" width="320" :show-length="20" />
+        <fast-table-column prop="moduleName" :label="t('table.auth.moduleName')" width="130" />
+        <fast-table-column-input prop="code" :label="t('table.auth.authCode')" width="180" required editable="insert" />
+        <fast-table-column-input prop="name" :label="t('table.auth.authName')" width="180" :filter="0" required />
+        <fast-table-column-textarea prop="description" :label="t('table.auth.description')" width="320" :show-length="20" />
         <fast-table-column prop="createName" :label="t('table.createName')" />
         <fast-table-column prop="createTime" :label="t('table.createTime')" width="180" />
         <fast-table-column prop="updateName" :label="t('table.updateName')" />

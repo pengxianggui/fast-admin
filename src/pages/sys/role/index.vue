@@ -22,9 +22,9 @@ function toBindAuth(role: Role) {
 
 <template>
   <fast-table class="app-container" :option="tableOption">
-    <fast-table-column-input prop="code" :label="t('table.code')" width="180" required editable="insert" />
-    <fast-table-column-input prop="name" :label="t('table.name')" width="180" :filter="0" required />
-    <fast-table-column-textarea prop="description" :label="t('table.description')" width="320" :show-length="20" />
+    <fast-table-column-input prop="code" :label="t('table.role.code')" width="180" required editable="insert" />
+    <fast-table-column-input prop="name" :label="t('table.role.name')" width="180" :filter="0" required />
+    <fast-table-column-textarea prop="description" :label="t('table.role.description')" width="320" :show-length="20" />
     <fast-table-column prop="createName" :label="t('table.createName')" />
     <fast-table-column prop="createTime" :label="t('table.createTime')" width="180" />
     <fast-table-column prop="updateName" :label="t('table.updateName')" />

@@ -5,7 +5,7 @@
     </div>
     <router-link to="/">
       <el-button type="primary">
-        {{ $t('error.backToHome') }}
+        {{ $t('common.backToHome') }}
       </el-button>
     </router-link>
   </div>
