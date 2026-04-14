@@ -1,233 +1,252 @@
-<div align="center">
-  <img alt="logo" width="120" height="120" src="./src/common/assets/images/layouts/logo.png">
-  <h1>V3 Admin Vite</h1>
-</div>
+# fast-web
 
-[![github release](https://img.shields.io/github/v/release/un-pany/v3-admin-vite?style=flat)](https://github.com/un-pany/v3-admin-vite/releases)
-[![github stars](https://img.shields.io/github/stars/un-pany/v3-admin-vite?style=flat)](https://github.com/un-pany/v3-admin-vite/stargazers)
-[![gitee stars](https://gitee.com/un-pany/v3-admin-vite/badge/star.svg)](https://gitee.com/un-pany/v3-admin-vite/stargazers)
-[![atomgit stars](https://atomgit.com/un-pany/v3-admin-vite/star/badge.svg)](https://atomgit.com/un-pany/v3-admin-vite/stargazers)
+fast-web 是 [fast-server](https://github.com/pengxianggui/fast-parent) 的配套前端项目，基于 Vue 3 + Vite + TypeScript + Element Plus 构建，内置了完整的后台管理功能开箱即用。
 
-<b>English | <a href="./README.zh-CN.md">中文</a></b>
+## 核心特性
 
-## Introduction <a href="https://mp.weixin.qq.com/s/ccuzm4ZlHvN-1XBBN2lduQ"><img src="https://img.shields.io/badge/AI-VibeCoding-black"></a>
+- 🧩 **fast-crud** — 自研 CRUD 组件库，零配置实现增删改查
+- 🔐 **认证与鉴权** — Token 认证 + 前后端双重权限控制
+- 👥 **RBAC 数据维护** — 用户/角色/权限全链路管理
+- 🌍 **国际化** — vue-i18n 中英双语，模块化翻译管理
+- 🎨 **主题切换** — 默认/暗黑/深蓝三种主题
+- ⚙️ **系统设置** — 布局模式、功能开关等可配置项
+- 👤 **个人中心** — 用户信息编辑与密码修改
 
-V3 Admin Vite is a well-crafted backend management system template, built with popular technologies such as Vue3, Vite, TypeScript, and Element Plus, and offers a great AI Vibe Coding experience!
+## 技术栈
 
-## Notifications
+| 类别     | 技术                                            |
+| -------- | ----------------------------------------------- |
+| 框架     | Vue 3 (Composition API)                         |
+| 构建     | Vite                                            |
+| 语言     | TypeScript                                      |
+| UI       | Element Plus                                    |
+| 状态管理 | Pinia                                           |
+| 路由     | Vue Router                                      |
+| HTTP     | Axios                                           |
+| 国际化   | vue-i18n                                        |
+| CRUD     | [fast-crud-ui3](http://fastcrud-doc.pengxg.cc/) |
+| CSS      | SCSS + UnoCSS                                   |
 
-> [!IMPORTANT]
-> Welcome to experience the brand-new version 5.0, a masterpiece crafted with great care! If it helps you, feel free to give a Star to show your support.
-
-> [!WARNING]
-> Version 4.x will no longer be maintained unless there are critical bugs! [Click to switch to the 4.x branch](https://github.com/un-pany/v3-admin-vite/tree/4.x)
-
-> [!TIP]
-> Paid services are officially launched! If you don’t want to do it yourself but want to remove TS or other modules, try the lazy package! [Click to check it out](https://github.com/un-pany/v3-admin-vite/issues/225)
-
-> [!NOTE]
-> If you have mobile web app requirements, give the new open-source template [MobVue](https://github.com/un-pany/mobvue) a try.
-
-## Usage
-
-<details>
-<summary>Recommended Environment</summary>
-
-<br>
-
-- Latest version of `Visual Studio Code` or AI IDE `Cursor` and `Trae`
-- Install the recommended plugins in the `.vscode/extensions.json` file
-- `node` 20.19+ or 22.12+
-- `pnpm` 10+
-
-</details>
-
-<details>
-<summary>Local Development</summary>
-
-<br>
+## 快速开始
 
 ```bash
-# Clone the project
-git clone https://github.com/un-pany/v3-admin-vite.git
+# 安装依赖
+npm install
 
-# Enter the project directory
-cd v3-admin-vite
+# 启动开发服务器（默认端口 3333）
+npm run dev
 
-# Install dependencies
-pnpm i
+# 构建生产包
+npm run build
 
-# Start the development server
-pnpm dev
+# 类型检查
+npx vue-tsc --noEmit
+
+# 代码检查与修复
+npm run lint
 ```
 
-</details>
+## fast-crud
 
-<details>
-<summary>Build</summary>
+fast-crud 是本项目核心依赖的自研 CRUD 组件库，旨在通过声明式配置快速实现数据表的增删改查，告别重复的表格/表单/弹窗代码。
 
-<br>
+**文档地址：** [http://fastcrud-doc.pengxg.cc/](http://fastcrud-doc.pengxg.cc/)
 
-```bash
-# Build for the staging environment
-pnpm build:staging
+### 基本用法
 
-# Build for the production environment
-pnpm build
+以用户管理页面为例，只需定义 `FastTableOption` 和列配置即可获得完整的 CRUD 功能：
+
+```vue
+<script setup lang="ts">
+import { FastTableOption } from "fast-crud-ui3"
+
+const tableOption = reactive(new FastTableOption({
+  baseUrl: `/user`,
+  createTimeField: "createTime",
+  style: { flexHeight: true }
+}))
+</script>
+
+<template>
+  <fast-table :option="tableOption">
+    <fast-table-column prop="id" label="ID" width="120" />
+    <fast-table-column-input prop="username" label="用户名" required editable="insert" />
+    <fast-table-column-input prop="phone" label="手机号" />
+  </fast-table>
+</template>
 ```
 
-</details>
+`FastTableOption` 通过 `baseUrl` 自动对接后端 RESTful 接口，内置分页查询、新增、编辑、删除等标准操作。列组件（如 `fast-table-column-input`、`fast-table-column-date-picker`）同时负责表格展示和表单编辑的渲染，支持 `editable`、`required`、`filter` 等属性控制行为。
 
-<details>
-<summary>Local Preview</summary>
+更多配置项和高级用法请参考 [fast-crud 文档](http://fastcrud-doc.pengxg.cc/)。
 
-<br>
+## 认证与鉴权
 
-```bash
-# Execute the build command first to generate the dist directory, then run the preview command
-pnpm preview
+### Token 认证
+
+- 登录成功后，后端返回 JWT Token，前端存储于 localStorage
+- 所有请求通过 Axios 拦截器自动携带 `Authorization: Bearer <token>` 头
+- Token 过期（401）时自动登出并跳转登录页
+- 路由守卫在每次导航前校验 Token 有效性
+
+### 前端权限控制
+
+项目提供两层权限粒度：
+
+**角色级（v-role / checkRole）** — 控制哪些角色可以看到元素：
+
+```vue
+<!-- 指令方式 -->
+<el-button v-role="['admin']">
+仅管理员可见
+</el-button>
+
+<!-- 函数方式（适用于动态渲染场景如 el-tab-pane） -->
+<el-tab-pane v-if="checkRole(['admin'])" label="Admin" />
 ```
 
-</details>
+**权限码级（v-auth / checkAuth）** — 控制具体操作权限：
 
-<details>
-<summary>Code Check</summary>
+```vue
+<!-- 指令方式 -->
+<el-button v-auth="['user:add', 'user:edit']">
+新增/编辑
+</el-button>
 
-<br>
-
-```bash
-# Code linting and formatting
-pnpm lint
-
-# Unit tests
-pnpm test
+<!-- 函数方式 -->
+<el-tab-pane v-if="checkAuth(['user:delete'])" label="删除" />
 ```
 
-</details>
+> **注意：** `el-tab-pane`、`el-table-column` 等动态渲染 DOM 的场景不适合使用 `v-role` / `v-auth` 指令，应使用 `v-if` + `checkRole()` / `checkAuth()` 替代。
 
-<details>
-<summary>Commit Guidelines</summary>
+### 路由级权限
 
-<br>
+动态路由根据用户角色过滤生成，未授权的路由不会被注册。详见 [permission store](src/pinia/stores/permission.ts) 中的 `setRoutes` 方法。
 
-`feat` New feature
+## RBAC 数据维护
 
-`fix` Bug fix
+系统管理模块提供完整的 RBAC（基于角色的访问控制）数据维护能力：
 
-`perf` Performance improvement
+| 页面     | 路径        | 功能                |
+| -------- | ----------- | ------------------- |
+| 用户管理 | `/sys/user` | 用户 CRUD、绑定角色 |
+| 角色管理 | `/sys/role` | 角色 CRUD、绑定权限 |
+| 权限管理 | `/sys/auth` | 模块树 + 权限 CRUD  |
 
-`refactor` Code refactoring
+数据关系：**用户 → 角色 → 权限**，支持多对多绑定。
 
-`docs` Documentation and comments
+权限管理页面采用左右布局：左侧为模块树（支持增删改），右侧为当前模块下的权限列表，切换模块自动刷新权限数据。
 
-`types` Type-related changes
+## 国际化
 
-`test` Unit tests related
+项目使用 vue-i18n 实现中英双语支持，语言偏好持久化存储于 localStorage。
 
-`ci` Continuous integration, workflows
+### 翻译文件结构
 
-`revert` Revert changes
+```
+src/
+├── i18n/
+│   ├── index.ts              # i18n 初始化 + 模块加载策略
+│   └── locales/
+│       ├── zh-CN.js           # 全局中文翻译（菜单、通用、设置等）
+│       └── en.js              # 全局英文翻译
+└── pages/
+    ├── login/
+    │   └── i18n-config.ts     # 登录页专属翻译
+    ├── sys/
+    │   ├── user/i18n-config.ts
+    │   ├── role/i18n-config.ts
+    │   └── auth/i18n-config.ts
+    ├── person-center/
+    │   └── i18n-config.ts
+    └── demo/
+        └── i18n-config.ts
+```
 
-`chore` Chores (update dependencies, modify configurations, etc)
+### 模块化加载策略
 
-</details>
+`i18n/index.ts` 通过 `import.meta.glob` 自动扫描 `pages/**/i18n-config.ts` 并深度合并到全局翻译中。**开发新页面时无需修改 `i18n/` 目录下的任何文件**，只需在页面目录下创建 `i18n-config.ts` 即可：
 
-## Links
+```ts
+// src/pages/your-page/i18n-config.ts
+import { LocaleEnum } from "@@/constants/app-key"
 
-**Online Preview**: [github-pages](https://un-pany.github.io/v3-admin-vite)
+export default {
+  [LocaleEnum.ZhCN]: {
+    yourPage: {
+      title: "你的页面"
+      // ...
+    }
+  },
+  [LocaleEnum.En]: {
+    yourPage: {
+      title: "Your Page"
+      // ...
+    }
+  }
+}
+```
 
-**Chinese Documentation**: [link](https://juejin.cn/post/7445151895121543209)
+### 使用方式
 
-**Zero to Hero Tutorial**: [link](https://juejin.cn/column/7207659644487139387)
+```vue
+<script setup>
+const { t } = useI18n()
+</script>
 
-**Mobile Web App**: [mobvue](https://github.com/un-pany/mobvue)
+<template>
+  <span>{{ t('yourPage.title') }}</span>
+</template>
+```
 
-**Electron Desktop Version**: [v3-electron-vite](https://github.com/un-pany/v3-electron-vite)
+### 注意事项
 
-**Chinese Repository**: [gitee](https://gitee.com/un-pany/v3-admin-vite), [atomgit](https://atomgit.com/un-pany/v3-admin-vite)
+1. **非组件文件中使用**：在路由守卫等非 setup 上下文中，不能使用 `useI18n()`，应使用 `i18n.global.t()`：
 
-**Optional Group**: [check how to join](https://github.com/un-pany/v3-admin-vite/issues/191)
+   ```ts
+   import i18n from "@/i18n"
 
-**Donations**: [buy a coffee for the author](https://github.com/un-pany/v3-admin-vite/issues/69)
+   const t = i18n.global.t as (key: string) => string
+   t("menu.dashboard")
+   ```
 
-**Releases & Changelog**: [releases](https://github.com/un-pany/v3-admin-vite/releases)
+2. **翻译 key 命名**：全局翻译（`locales/` 下的文件）存放菜单、通用文案等共享内容；页面专属文案放在对应页面的 `i18n-config.ts` 中，以页面名作为顶层 key，避免冲突。
 
-## Features
+3. **新增语言**：如需新增语言支持，需在 `LocaleEnum`（`src/common/constants/app-key.ts`）中添加枚举值，并在 `i18n/index.ts` 的 `messages` 中注册对应翻译。
 
-**Simplified structure**: No complex encapsulation, no complicated type gymnastics, just enough to meet the needs
+## 项目结构
 
-**Detailed comments**: Every configuration item comes with as detailed comments as possible
+```
+src/
+├── common/                    # 通用模块
+│   ├── apis/                  # API 接口定义
+│   ├── assets/                # 静态资源（图标等）
+│   ├── composables/           # 组合式函数
+│   ├── constants/             # 常量与枚举
+│   ├── utils/                 # 工具函数（权限判断、存储等）
+│   └── http/                  # Axios 封装
+├── i18n/                      # 国际化
+│   ├── index.ts               # 初始化 + 模块加载
+│   └── locales/               # 全局翻译文件
+├── layouts/                   # 布局组件
+├── pages/                     # 页面模块
+│   ├── dashboard/             # 首页
+│   ├── login/                 # 登录
+│   ├── sys/                   # 系统管理（用户/角色/权限）
+│   ├── person-center/         # 个人中心
+│   └── demo/                  # 功能演示
+├── pinia/                     # 状态管理
+├── plugins/                   # 插件（权限指令等）
+├── router/                    # 路由配置
+└── styles/                    # 全局样式
+```
 
-**Latest dependencies**: Keeps all third-party dependencies up to date
+## 环境变量
 
-**Consistency**: Unified code style, naming conventions, and comment style
+| 变量               | 说明                     |
+| ------------------ | ------------------------ |
+| `VITE_BASE_URL`    | API 请求前缀             |
+| `VITE_APP_API_URL` | 后端服务地址（代理目标） |
+| `VITE_PUBLIC_PATH` | 构建公共路径             |
 
-## Built-in Features
-
-**User Management**: Login, logout demonstration
-
-**Permission Management**: Page-level permissions (dynamic routing), button-level permissions (permission directives, permission functions), route guards
-
-**Multiple Environments**: Development, staging, and production environments
-
-**Multiple Themes**: Normal, dark, and deep blue themes
-
-**Multiple Layouts**: Left-side, top, and hybrid layouts
-
-**Homepage**: Different dashboard pages for different users
-
-**Error Pages**: 403, 404
-
-**Mobile Compatibility**: Layouts compatible with mobile screen resolutions
-
-**Others**: SVG sprite sheet, dynamic sidebar, dynamic breadcrumbs, tab navigation, content zoom and fullscreen, composable functions
-
-## Tech Stack
-
-**Vue3**: Vue3 + script setup with the latest Vue3 Composition API
-
-**Element Plus**: The Vue3 version of Element UI
-
-**Pinia**: The legendary Vuex5
-
-**Vite**: Really fast
-
-**Vue Router**: The routing system
-
-**TypeScript**: A superset of JavaScript
-
-**pnpm**: A faster, disk-space-saving package manager
-
-**Scss**: Consistent with Element Plus
-
-**CSS Variables**: Primarily controls layout and color in the project
-
-**ESLint**: Code linting and formatting
-
-**Axios**: Sends network requests
-
-**UnoCSS**: A high-performance, flexible atomic CSS engine
-
-## Project Preview Image
-
-![preview](./src/common/assets/images/docs/preview.png)
-
-## Contributors
-
-A big thank you to all the contributors!
-
-<a href="https://github.com/un-pany/v3-admin-vite/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=un-pany/v3-admin-vite">
-</a>
-
-## ‌WeChat Official Account‌
-
-New attempts, welcome to follow
-
-<a href="https://mp.weixin.qq.com/s/artNHKubYNRBlsrxD7eXXA">
-  <img src="https://github.com/user-attachments/assets/529bac73-f9e3-4311-94d0-3db57216b771">
-</a>
-
-## License
-
-[MIT](./LICENSE) License © 2022-PRESENT [pany](https://github.com/pany-ang)
+开发环境通过 Vite proxy 将 `VITE_BASE_URL` 前缀的请求代理到 `VITE_APP_API_URL`，避免跨域问题。
