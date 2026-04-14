@@ -152,9 +152,9 @@ onMounted(() => {
         <fast-table-column-input prop="name" :label="t('table.auth.authName')" width="180" :filter="0" required />
         <fast-table-column-textarea prop="description" :label="t('table.auth.description')" width="320" :show-length="20" />
         <fast-table-column prop="createName" :label="t('table.createName')" />
-        <fast-table-column prop="createTime" :label="t('table.createTime')" width="180" />
+        <fast-table-column-date-picker prop="createTime" :label="t('table.createTime')" width="180" :editable="false" />
         <fast-table-column prop="updateName" :label="t('table.updateName')" />
-        <fast-table-column prop="updateTime" :label="t('table.updateTime')" width="180" />
+        <fast-table-column-date-picker prop="updateTime" :label="t('table.updateTime')" width="180" :editable="false" />
       </FastTable>
     </main>
   </div>

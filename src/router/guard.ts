@@ -3,10 +3,13 @@ import { setRouteChange } from "@@/composables/useRouteListener"
 import { useTitle } from "@@/composables/useTitle"
 import { getToken } from "@@/utils/local-storage"
 import NProgress from "nprogress"
+import i18n from "@/i18n"
 import { usePermissionStore } from "@/pinia/stores/permission"
 import { useUserStore } from "@/pinia/stores/user"
 import { routerConfig } from "@/router/config"
 import { isWhiteList } from "@/router/whitelist"
+
+const { t } = i18n.global as any
 
 NProgress.configure({ showSpinner: false })
 
@@ -54,7 +57,7 @@ export function registerNavigationGuard(router: Router) {
   // 全局后置钩子
   router.afterEach((to) => {
     setRouteChange(to)
-    setTitle(to.meta.title)
+    setTitle(t(to.meta.title || ""))
     NProgress.done()
   })
 }

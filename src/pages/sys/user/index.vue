@@ -35,9 +35,9 @@ function bindRoles(row: { row: { id: number, username: string } }) {
     <fast-table-column-input prop="realName" :label="t('table.user.realName')" />
     <fast-table-column-input prop="nickName" :label="t('table.user.nickName')" />
     <fast-table-column prop="createName" :label="t('table.createName')" :editable="false" />
-    <fast-table-column-date-picker prop="createTime" :label="t('table.createTime')" width="180" />
+    <fast-table-column-date-picker prop="createTime" :label="t('table.createTime')" width="180" :editable="false" />
     <fast-table-column prop="updateName" :label="t('table.updateName')" />
-    <fast-table-column-date-picker prop="updateTime" :label="t('table.updateTime')" width="180" />
+    <fast-table-column-date-picker prop="updateTime" :label="t('table.updateTime')" width="180" :editable="false" />
     <el-table-column label="操作" width="180px" fixed="right">
       <template #default="scope">
         <el-button link @click="bindRoles(scope.row)">

@@ -1,4 +1,4 @@
-import type { UserInfo } from "@/pages/login/apis/type.ts"
+import type { UserProfile } from "@@/apis/users/type.ts"
 import { getCurrentUserApi } from "@@/apis/users"
 import { setToken as _setToken, getToken, removeToken } from "@@/utils/local-storage"
 import { pinia } from "@/pinia"
@@ -29,7 +29,7 @@ export const useUserStore = defineStore("user", () => {
   }
 
   // 设置用户信息
-  const setInfo = (value: UserInfo) => {
+  const setInfo = (value: UserProfile) => {
     id.value = value.id
     username.value = value.username
     roles.value = value.roles?.length > 0 ? value.roles : routerConfig.defaultRoles

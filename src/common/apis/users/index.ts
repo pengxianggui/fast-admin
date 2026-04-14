@@ -29,3 +29,19 @@ export function getAllRolesApi() {
     method: "get"
   })
 }
+
+export function changePasswordApi(id: number, data: Users.ChangePasswordParams) {
+  return request<Users.ChangePasswordResponseData>({
+    url: `user/${id}/change-password`,
+    method: "post",
+    data
+  })
+}
+
+export function updateProfileApi(id: number, data: Users.UpdateProfileParams) {
+  return request<Users.UpdateProfileResponseData>({
+    url: `user/${id}/update`,
+    method: "post",
+    data
+  })
+}
