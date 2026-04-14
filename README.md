@@ -1,6 +1,6 @@
 # fast-web
 
-fast-web 是 [fast-server](https://github.com/pengxianggui/fast-parent) 的配套前端项目，基于 Vue 3 + Vite + TypeScript + Element Plus 构建，内置了完整的后台管理功能开箱即用。
+fast-web 是 [fast-server](https://github.com/pengxianggui/fast-server) 的配套前端项目，基于 Vue 3 + Vite + TypeScript + Element Plus 构建，内置了完整的后台管理功能开箱即用。
 
 ## 核心特性
 
